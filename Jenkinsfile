@@ -24,7 +24,7 @@ pipeline {
 
     VITE_API_BASE_URL = 'http://localhost:8080'
 
-    APP_DIR_LINUX = '/opt/kendy'
+    APP_DIR_LINUX = '/home/minh/kendy'
     APP_DIR_WIN = 'C:/Kendy-deploy'
   }
 
