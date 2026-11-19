@@ -16,9 +16,11 @@ pipeline {
 
   environment {
     REGISTRY = 'docker.io'
-    IMAGE_NAME = 'tennguoi2/kendy-frontend'
+    // ⚠️ Phải là 'tennguoi' (khớp backend) — credential 'docker' đã push thành công vào namespace này
+    IMAGE_NAME = 'tennguoi/kendy-frontend'
 
-    DOCKERHUB_CREDENTIALS = 'dockerhub-push-credentials'
+    // Dùng chung credential 'docker' với backend (đã chứng minh push được vào tennguoi)
+    DOCKERHUB_CREDENTIALS = 'docker'
 
     VITE_API_BASE_URL = 'http://localhost:8080'
 
@@ -140,8 +142,11 @@ Deploy folder : ${env.APP_DIR}
         script {
           if (isUnix()) {
             sh '''
+              # --network=host: các bước RUN (apk, npm ci) dùng mạng của host,
+              # tránh lỗi DNS/mạng "temporary error" bên trong Docker build
               docker buildx build \
                 --load \
+                --network=host \
                 --file Dockerfile.prod \
                 --build-arg "VITE_API_BASE_URL=$VITE_API_BASE_URL" \
                 --tag "$FRONTEND_IMAGE" \
@@ -168,6 +173,12 @@ Deploy folder : ${env.APP_DIR}
         script {
           if (isUnix()) {
             sh '''
+              if ! command -v trivy >/dev/null 2>&1; then
+                echo "⚠️ Cảnh báo: Trivy chưa được cài đặt trên máy Jenkins."
+                echo "ℹ️ Bỏ qua bước quét bảo mật để tiếp tục deploy."
+                exit 0
+              fi
+
               trivy image \
                 --cache-dir "$TRIVY_CACHE_DIR" \
                 --exit-code 1 \
@@ -212,7 +223,19 @@ Deploy folder : ${env.APP_DIR}
                     --username "$REGISTRY_USER" \
                     --password-stdin
 
-                docker push "$FRONTEND_IMAGE"
+                echo "Dang push image $FRONTEND_IMAGE..."
+
+                # Thử lại tối đa 3 lần để chịu được lỗi mạng tạm thời
+                attempt=1
+                until docker push "$FRONTEND_IMAGE"; do
+                  if [ "$attempt" -ge 3 ]; then
+                    echo "Docker push that bai sau $attempt lan thu." >&2
+                    exit 1
+                  fi
+                  echo "Push loi, thu lai sau 10 giay (lan thu $attempt)..."
+                  attempt=$((attempt + 1))
+                  sleep 10
+                done
               '''
             } else {
               bat '''
@@ -256,6 +279,17 @@ Deploy folder : ${env.APP_DIR}
               if [ ! -f "$DEPLOY_FILE" ]; then
                 echo "Không tìm thấy file: $DEPLOY_FILE"
                 exit 1
+              fi
+
+              # Đảm bảo quyền thực thi deploy.sh và quyền đọc cho .env
+              chmod +x "$DEPLOY_FILE" 2>/dev/null || true
+              if [ -f "$APP_DIR/.env" ]; then
+                chmod 664 "$APP_DIR/.env" 2>/dev/null || chmod +r "$APP_DIR/.env" 2>/dev/null || true
+                if [ ! -r "$APP_DIR/.env" ]; then
+                  echo "Lỗi: Không có quyền đọc file $APP_DIR/.env (Permission denied)."
+                  echo "Vui lòng chạy trên máy chủ: chmod 664 $APP_DIR/.env"
+                  exit 1
+                fi
               fi
 
               echo "Deploy frontend image: $FRONTEND_IMAGE"

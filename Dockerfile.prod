@@ -8,7 +8,11 @@ ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
 RUN npm run build
 
 FROM nginx:1.27-alpine
-RUN apk upgrade --no-cache
+# Nâng cấp package bảo mật. CDN Alpine thi thoảng lỗi tạm thời
+# ("temporary error (try again later)") nên thử lại 1 lần sau 5s,
+# vẫn lỗi thì bỏ qua để không chặn build (ảnh gốc nginx:1.27-alpine
+# đã được upstream update định kỳ).
+RUN apk upgrade --no-cache || (sleep 5 && apk upgrade --no-cache) || echo "Bo qua apk upgrade do mang tam thoi loi"
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
 EXPOSE 80

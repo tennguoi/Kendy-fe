@@ -137,7 +137,7 @@ function buildServicePayload(form, isEditing) {
     accessDurationDays: form.accessDurationDays ? Number(form.accessDurationDays) : undefined,
     accessStrategy: form.accessStrategy,
     benefits: form.benefits || undefined,
-    categoryId: form.categoryId ? Number(form.categoryId) : undefined,
+    categoryId: form.categoryId || undefined,
     clearCategory: isEditing && !form.categoryId ? true : undefined,
     costPrice: toMoney(form.costPrice),
     ctaType: form.ctaType,
@@ -476,7 +476,7 @@ function AdminServicesView({
       const payload = {
         description: categoryForm.description || undefined,
         name: categoryForm.name.trim(),
-        parentId: categoryForm.parentId ? Number(categoryForm.parentId) : undefined,
+        parentId: categoryForm.parentId || undefined,
         slug: categoryForm.slug.trim(),
         sortOrder: Number(categoryForm.sortOrder) || 0,
         microcopy: categoryForm.microcopy || undefined,

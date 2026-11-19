@@ -228,7 +228,7 @@ function AdminFinanceView({
         saved = await adminApi.manualCreditBankTransaction(selectedBank.id, {
           depositCode: bankActionForm.depositCode.trim() || undefined,
           reason: bankActionForm.reason.trim(),
-          userId: Number(bankActionForm.userId),
+          userId: bankActionForm.userId || undefined,
         }, token)
       } else if (action === 'reprocess') {
         saved = await adminApi.reprocessBankTransaction(selectedBank.id, {
@@ -252,7 +252,7 @@ function AdminFinanceView({
     event?.preventDefault?.()
     const bankTransactionIds = bankBulkForm.ids
       .split(/[\s,]+/)
-      .map((id) => Number(id))
+      .map((id) => id.trim())
       .filter(Boolean)
 
     if (bankTransactionIds.length === 0 || !bankBulkForm.userId || !bankBulkForm.reason.trim()) {
@@ -267,7 +267,7 @@ function AdminFinanceView({
         bankTransactionIds,
         depositCode: bankBulkForm.depositCode.trim() || undefined,
         reason: bankBulkForm.reason.trim(),
-        userId: Number(bankBulkForm.userId),
+        userId: bankBulkForm.userId || undefined,
       }, token)
       saved.forEach(patchBank)
       setBankBulkForm({ depositCode: '', ids: '', reason: '', userId: '' })

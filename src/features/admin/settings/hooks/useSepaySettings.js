@@ -36,7 +36,7 @@ export function useSepaySettings({
     try {
       await adminApi.retrySepayWebhook(
         {
-          bankTransactionId: Number(retryForm.bankTransactionId),
+          bankTransactionId: retryForm.bankTransactionId || undefined,
           depositCode: retryForm.depositCode.trim() || undefined,
           reason: retryForm.reason.trim(),
         },

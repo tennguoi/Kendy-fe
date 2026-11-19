@@ -134,9 +134,7 @@ function AdminWarrantyView({ onSetError, onSetNotice, token }) {
       const payload = {
         status: reviewForm.status,
         adminNote: reviewForm.adminNote.trim() || null,
-        replacementCredentialId: reviewForm.replacementCredentialId
-          ? Number(reviewForm.replacementCredentialId)
-          : null,
+        replacementCredentialId: reviewForm.replacementCredentialId || null,
       }
       const saved = await adminApi.reviewWarranty(selectedRequest.id, payload, token)
       setAllRequests((items) =>

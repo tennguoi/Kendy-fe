@@ -297,7 +297,7 @@ function AdminOrdersView({
     setViewError('')
     try {
       const saved = await adminApi.updateManualWorkflow(orderCode, {
-        assignedAdminId: draft?.assignedAdminId ? Number(draft.assignedAdminId) : null,
+        assignedAdminId: draft?.assignedAdminId || null,
         processingDeadlineAt: toInstant(draft?.processingDeadlineAt),
         manualChecklist: draft?.manualChecklist?.trim() || null,
         adminNote: draft?.adminNote?.trim() || null,

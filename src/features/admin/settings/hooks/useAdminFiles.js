@@ -36,7 +36,7 @@ export function useAdminFiles({
   }
 
   const downloadAdminFile = async (mode, fileId = fileIdInput) => {
-    const normalizedId = Number(fileId)
+    const normalizedId = String(fileId || '').trim()
     if (!normalizedId) {
       setViewError(t('admin.settings.error.fileIdRequired'))
       return
@@ -59,7 +59,7 @@ export function useAdminFiles({
   }
 
   const deleteAdminFile = async (fileId = fileIdInput) => {
-    const normalizedId = Number(fileId)
+    const normalizedId = String(fileId || '').trim()
     if (!normalizedId) {
       setViewError(t('admin.settings.error.fileIdRequired'))
       return

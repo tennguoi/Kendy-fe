@@ -28,7 +28,7 @@ export function useAuditSettings({
     try {
       const params = {
         action: auditFilter.action.trim(),
-        actorUserId: auditFilter.adminId ? Number(auditFilter.adminId) : undefined,
+        actorUserId: auditFilter.adminId || undefined,
         query: auditFilter.query.trim(),
         targetId: auditFilter.targetId ? Number(auditFilter.targetId) : undefined,
         targetType: auditFilter.targetType.trim(),
@@ -69,7 +69,7 @@ export function useAuditSettings({
     setSubmitting(true)
     setViewError('')
     try {
-      const data = await adminApi.getAdminActions(Number(auditFilter.adminId), {}, token)
+      const data = await adminApi.getAdminActions(auditFilter.adminId, {}, token)
       setAuditLogs(data)
       setSelectedAudit(data[0] || null)
       onSetNotice(t('admin.settings.success.auditLoaded', { count: data.length }))

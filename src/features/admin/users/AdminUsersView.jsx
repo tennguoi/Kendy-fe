@@ -234,7 +234,7 @@ function AdminUsersView({
   const runBulkUserStatus = async (status) => {
     const ids = bulkStatusForm.ids
       .split(/[\s,]+/)
-      .map((id) => Number(id))
+      .map((id) => id.trim())
       .filter(Boolean)
 
     if (ids.length === 0) {

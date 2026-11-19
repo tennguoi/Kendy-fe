@@ -179,7 +179,7 @@ function AdminTicketsView({
     setViewError('')
     try {
       const payload = {
-        assignedAdminId: editor.assignedAdminId ? Number(editor.assignedAdminId) : null,
+        assignedAdminId: editor.assignedAdminId || null,
         priority: next.priority || editor.priority,
         status: next.status || editor.status,
       }
