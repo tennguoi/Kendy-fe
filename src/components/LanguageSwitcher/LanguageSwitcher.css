@@ -1,0 +1,28 @@
+.lang-switcher {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--kd-border);
+  border-radius: 12px;
+  color: var(--kd-text);
+  background: var(--kd-card);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  line-height: 1;
+  padding: 0;
+}
+
+.lang-switcher:hover {
+  border-color: rgba(20, 124, 255, 0.35);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
+  transform: translateY(-1px);
+}
+
+.lang-switcher:focus-visible {
+  outline: 3px solid rgba(24, 196, 199, 0.28);
+  outline-offset: 3px;
+}

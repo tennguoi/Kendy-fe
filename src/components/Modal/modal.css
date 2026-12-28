@@ -1,0 +1,170 @@
+/* ==========================================================================
+   modal.css — Premium Reusable Modal Dialog Styles
+   ========================================================================== */
+
+body.kd-modal-open {
+  overflow: hidden !important;
+}
+
+.kd-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  animation: modalFadeIn 0.2s ease-out forwards;
+}
+
+.kd-modal-dialog {
+  background: var(--kd-card);
+  border-radius: 20px;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.16);
+  border: 1px solid var(--kd-border, #edf2f7);
+  width: 100%;
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  animation: modalScaleIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.kd-modal-overlay-editor {
+  place-items: start center;
+}
+
+.kd-modal-dialog-editor {
+  height: calc(100vh - 48px);
+  height: calc(100dvh - 48px);
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+}
+
+.kd-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--kd-border, #edf2f7);
+  background: #fbfdff;
+}
+
+.kd-modal-header h3 {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--kd-navy, #0f172a);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kd-modal-header-actions {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.kd-modal-close-btn {
+  border: 0;
+  background: transparent;
+  color: var(--kd-muted, #718096);
+  cursor: pointer;
+  padding: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+
+.kd-modal-close-btn:hover {
+  background: #edf2f7;
+  color: var(--kd-text, #1a202c);
+}
+
+.kd-modal-close-btn:active {
+  transform: scale(0.92);
+}
+
+.kd-modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalScaleIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .kd-modal-overlay {
+    padding: 12px;
+  }
+  
+  .kd-modal-dialog {
+    max-height: calc(100vh - 24px);
+    border-radius: 16px;
+  }
+
+  .kd-modal-dialog-editor {
+    height: calc(100dvh - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+  
+  .kd-modal-header {
+    padding: 14px 18px;
+  }
+  
+  .kd-modal-body {
+    padding: 18px;
+  }
+}
+
+html.dark .kd-modal-overlay {
+  background: rgba(2, 6, 23, 0.62);
+}
+
+html.dark .kd-modal-dialog {
+  background: var(--kd-card);
+  border-color: var(--kd-border);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.42);
+}
+
+html.dark .kd-modal-header {
+  background: var(--kd-bg);
+  border-bottom-color: var(--kd-border);
+}
+
+html.dark .kd-modal-header h3 {
+  color: var(--kd-text);
+}
+
+html.dark .kd-modal-close-btn {
+  color: var(--kd-muted);
+  background: var(--kd-card);
+}
+
+html.dark .kd-modal-close-btn:hover {
+  background: var(--kd-hover);
+  color: var(--kd-text);
+}

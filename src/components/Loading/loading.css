@@ -1,0 +1,187 @@
+/* ── Container ── */
+.kd-loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  z-index: 9999;
+}
+
+.kd-loading-container.fullscreen {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 14, 36, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: kdFadeIn 0.25s ease-out;
+}
+
+.kd-loading-container.inline {
+  position: relative;
+  width: 100%;
+  min-height: 160px;
+  background: transparent;
+}
+
+/* ── Content ── */
+.kd-loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+/* ── Spinner ── */
+.kd-spinner {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.spinner-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+.spinner-arc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: #fff;
+  animation: spinArc 0.85s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.kd-loading-container.inline .spinner-track {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.kd-loading-container.inline .spinner-arc {
+  border-top-color: #0f172a;
+}
+
+/* ── Progress Bar ── */
+.kd-progress-wrap {
+  width: 180px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.kd-loading-container.inline .kd-progress-wrap {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.kd-progress-bar {
+  height: 100%;
+  background: #fff;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.kd-loading-container.inline .kd-progress-bar {
+  background: #0f172a;
+}
+
+/* ── Text ── */
+.kd-loading-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.loading-message {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.kd-loading-container.inline .loading-message {
+  color: #0f172a;
+}
+
+.loading-dots {
+  display: inline-block;
+  width: 18px;
+  text-align: left;
+}
+
+.loading-submessage {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.kd-loading-container.inline .loading-submessage {
+  color: #64748b;
+}
+
+.loading-cursor {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.35);
+  margin-left: 1px;
+  vertical-align: middle;
+  animation: cursorBlink 0.8s step-end infinite;
+}
+
+.kd-loading-container.inline .loading-cursor {
+  background: rgba(15, 23, 42, 0.35);
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── Animations ── */
+@keyframes kdFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes spinArc {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .kd-spinner {
+    width: 36px;
+    height: 36px;
+  }
+
+  .loading-message {
+    font-size: 14px;
+  }
+
+  .kd-progress-wrap {
+    width: 140px;
+  }
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .spinner-arc,
+  .loading-cursor {
+    animation: none;
+  }
+
+  .kd-loading-container.fullscreen {
+    animation: none;
+  }
+
+  .kd-progress-bar {
+    transition: none;
+  }
+}
